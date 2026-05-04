@@ -1,4 +1,4 @@
-package userserverlogic
+package userrpclogic
 
 import (
 	"context"
@@ -46,5 +46,5 @@ func (l *LoginLogic) Login(in *user_server.LoginRequest) (*user_server.LoginResp
 		return nil, types.ErrPasswordNotCorrect
 	}
 
-	return &user_server.LoginResponse{Status: types.StatusSuccess}, nil
+	return &user_server.LoginResponse{Status: types.StatusSuccess, UserId: userEty.Id}, nil
 }

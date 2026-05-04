@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package canvas_server;
+option go_package="./canvas_server";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+
+service health_rpc {
+  rpc Ping(Request) returns(Response);
+}
+
+service canvas_rpc {
+
+}

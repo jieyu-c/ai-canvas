@@ -1,4 +1,4 @@
-package userserverlogic
+package userrpclogic
 
 import (
 	"context"
@@ -26,7 +26,6 @@ func NewInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *InfoLogic {
 
 func (l *InfoLogic) Info(in *user_server.InfoRequest) (*user_server.InfoResponse, error) {
 	userId := common.GetUserId(l.ctx)
-	userId = 1
 	if userId == -1 {
 		return nil, types.ErrUserIdIsEmpty
 	}

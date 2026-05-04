@@ -1,4 +1,4 @@
-package userserverlogic
+package userrpclogic
 
 import (
 	"context"

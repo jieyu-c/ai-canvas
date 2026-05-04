@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package user_server;
+option go_package="./user_server";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+
+message LoginRequest {
+  string phone = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string status = 1;
+  int64 userId = 2;
+}
+
+service health_rpc {
+  rpc Ping(Request) returns(Response);
+}
+
+message RegisterRequest {
+  string phone = 1;
+  string password = 2;
+}
+
+message RegisterResponse {
+  string status = 1;
+  int64 userId = 2;
+}
+message InfoRequest {
+
+}
+message InfoResponse {
+  string phone = 1;
+  string username = 2;
+  int64 status = 3;
+}
+
+service user_rpc {
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Info(InfoRequest) returns (InfoResponse);
+}

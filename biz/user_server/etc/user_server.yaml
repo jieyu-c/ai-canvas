@@ -1,0 +1,11 @@
+Name: userserver.rpc
+ListenOn: 0.0.0.0:8080
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  Key: userserver.rpc
+DataSource: "root:123456@tcp(127.0.0.1:3306)/ai-canvas?parseTime=true&loc=UTC"
+CacheRedis:
+  - Host: 127.0.0.1:6379
+    Type: node
+    Pass: "123456"

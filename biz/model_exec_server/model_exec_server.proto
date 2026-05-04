@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package model_exec_server;
+option go_package="./model_exec_server";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+
+service Model_exec_server {
+  rpc Ping(Request) returns(Response);
+}

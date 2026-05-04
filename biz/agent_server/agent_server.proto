@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package agent_server;
+option go_package="./agent_server";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+
+service Agent_server {
+  rpc Ping(Request) returns(Response);
+}
