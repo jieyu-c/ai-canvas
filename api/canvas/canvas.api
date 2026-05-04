@@ -1,0 +1,58 @@
+syntax = "v1"
+
+type LoginRequest {
+	Phone        string `json:"phone,optional"`
+	Password     string `json:"password,optional"`
+	RefreshToken string `json:"refresh_token,optional"`
+}
+
+type LoginResponse {
+	Token                string `json:"token"`
+	ExpireAt             int64  `json:"expire_at"`
+	RefreshToken         string `json:"refresh_token"`
+	RefreshTokenExpireAt int64  `json:"refresh_token_expire_at"`
+}
+
+type (
+	RegisterRequest {
+		Phone    string `json:"phone"`
+		Password string `json:"password"`
+	}
+	RegisterResponse {
+		Status string `json:"status"`
+		UserId int64  `json:"userId"`
+	}
+)
+
+@server (
+	prefix:  "/api/v1/user"
+	group:   user
+	timeout: 5s
+)
+service canvas-api {
+	@handler LoginHandler
+	post /login (LoginRequest) returns (LoginResponse)
+
+	@handler RegisterHandler
+	post /register (RegisterRequest) returns (RegisterResponse)
+}
+
+type (
+	InfoResponse {
+		Phone    string `json:"phone"`
+		Status   int64  `json:"status"`
+		Username string `json:"username"`
+	}
+)
+
+@server (
+	prefix:     "/api/v1/user"
+	group:      user
+	timeout:    5s
+	middleware: Auth
+)
+service canvas-api {
+	@handler InfoHandler
+	get /info returns (InfoResponse)
+}
+
